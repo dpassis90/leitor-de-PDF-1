@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and workspace personalization preferences",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "sepia", "midnight"]
+        },
+        "defaultPaper": {
+          "type": "string",
+          "enum": [
+            "blank", "lined", "notebook", "oxford", "cornell", "notepad", "kraft",
+            "grid", "dotted", "isometric", "two-column", "flashcards",
+            "school-agenda", "daily-planner", "weekly-planner", "study-tracker", "diary"
+          ]
+        },
+        "defaultPaperSpacing": {
+          "type": "integer",
+          "description": "Default spacing in px between lines or dots (12..64)"
+        },
+        "toolbarShortcuts": {
+          "type": "array",
+          "description": "Ordered tool IDs in the customizable quick toolbar"
+        },
+        "aiFloatingVisible": {
+          "type": "boolean"
+        },
+        "aiPaused": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "theme", "defaultPaper", "toolbarShortcuts", "aiFloatingVisible", "aiPaused", "createdAt", "updatedAt"]
+    },
+    "Folder": {
+      "title": "Folder",
+      "description": "Study folder or subfolder for organizing notes and PDFs",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "parentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "name", "parentId", "color", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Study document (notebook, imported PDF, or annotated image)",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "folderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "docType": {
+          "type": "string",
+          "enum": ["note", "pdf", "image"]
+        },
+        "paperStyle": {
+          "type": "string",
+          "enum": [
+            "blank", "lined", "notebook", "oxford", "cornell", "notepad", "kraft",
+            "grid", "dotted", "isometric", "two-column", "flashcards",
+            "school-agenda", "daily-planner", "weekly-planner", "study-tracker", "diary"
+          ]
+        },
+        "paperSpacing": {
+          "type": "integer",
+          "description": "Document default spacing in px between lines or dots (12..64)"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Smart tags (max 15)"
+        },
+        "isPinned": {
+          "type": "boolean"
+        },
+        "isFavorite": {
+          "type": "boolean"
+        },
+        "richHtml": {
+          "type": "string",
+          "maxLength": 250000
+        },
+        "plainText": {
+          "type": "string",
+          "maxLength": 250000
+        },
+        "pageCount": {
+          "type": "integer"
+        },
+        "pdfFileName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "folderId", "title", "docType", "paperStyle", "tags", "isPinned", "isFavorite", "richHtml", "plainText", "pageCount", "pdfFileName", "createdAt", "updatedAt"]
+    },
+    "NotePage": {
+      "title": "NotePage",
+      "description": "Individual page with stylus strokes, highlights, text boxes, charts, and PDF/image layer",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "noteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "pageNumber": {
+          "type": "integer"
+        },
+        "extractedText": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "strokes": {
+          "type": "array",
+          "description": "Vector stylus strokes (max 400)"
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Text & region highlights (max 200)"
+        },
+        "textBoxes": {
+          "type": "array",
+          "description": "Floating rich annotations on page (max 100)"
+        },
+        "embeddedCharts": {
+          "type": "array",
+          "description": "Inserted charts and organograms (max 30)"
+        },
+        "backgroundImage": {
+          "type": "string",
+          "maxLength": 400000
+        },
+        "paperStyle": {
+          "type": "string",
+          "enum": [
+            "", "blank", "lined", "notebook", "oxford", "cornell", "notepad", "kraft",
+            "grid", "dotted", "isometric", "two-column", "flashcards",
+            "school-agenda", "daily-planner", "weekly-planner", "study-tracker", "diary"
+          ]
+        },
+        "paperSpacing": {
+          "type": "integer",
+          "description": "Per-page spacing in px between lines or dots (12..64)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "noteId", "pageNumber", "extractedText", "strokes", "highlights", "textBoxes", "embeddedCharts", "backgroundImage", "updatedAt"]
+    },
+    "AiInsight": {
+      "title": "AiInsight",
+      "description": "Saved AI summaries, explanations, translations, outlines, and structured diagrams",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "noteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["summary", "explanation", "outline", "diagram", "translation", "chat"]
+        },
+        "scope": {
+          "type": "string",
+          "enum": ["full", "pages", "selection"]
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "response": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "noteId", "kind", "scope", "prompt", "response", "createdAt"]
+    },
+    "EditalTrack": {
+      "title": "EditalTrack",
+      "description": "Public exam syllabus (edital) with selected cargo and study progress topics",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "selectedCargoId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "selectedCargoName": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "cargos": {
+          "type": "array",
+          "description": "Extracted cargo options (max 40)"
+        },
+        "topics": {
+          "type": "array",
+          "description": "Syllabus topics for the selected cargo with completion state (max 300)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "title", "fileName", "selectedCargoId", "selectedCargoName", "cargos", "topics", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and workspace preferences"
+    },
+    "/users/{userId}/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/Folder" },
+      "description": "Hierarchical folders and subfolders owned by the user"
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Study documents, PDFs, and image notes owned by the user"
+    },
+    "/users/{userId}/notes/{noteId}/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/NotePage" },
+      "description": "Per-page stylus strokes, highlights, text boxes, charts, and PDF raster layer"
+    },
+    "/users/{userId}/notes/{noteId}/aiInsights/{insightId}": {
+      "schema": { "$ref": "#/entities/AiInsight" },
+      "description": "Saved AI study summaries, outlines, diagrams, and translations"
+    },
+    "/users/{userId}/editais/{editalId}": {
+      "schema": { "$ref": "#/entities/EditalTrack" },
+      "description": "User public exam edital trackers with selected cargo and completed/pending syllabus topics"
+    }
+  }
+}
